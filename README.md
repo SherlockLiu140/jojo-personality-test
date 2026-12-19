@@ -4,7 +4,7 @@
 
 一个无需后端、无需构建的中文 JOJO 同人人格趣味测试。使用原生 HTML、CSS、JavaScript；完整解压后即可在桌面浏览器中打开 `index.html`。
 
-> **GitHub Pages 版 1.6。** 保留仓库已发布的 45 张角色配图；其余角色使用部数配色与首字占位，本次未上传新第三方图。角色资料与测试覆盖全 126 个角色及形态。第三方素材权利不在 MIT 授权范围内。
+> **当前完整素材版。** 已为全部 126 个角色与形态配齐本地立绘与缩略图（`assets/characters/`），并为全部 107 位替身拥有者配备独立替身配图（`assets/stands/`）。第三方素材权利不在 MIT 授权范围内。
 
 ## 功能
 
@@ -46,7 +46,8 @@ engine.js                   可独立测试的确定性评分逻辑
 data.json                   题目、维度、角色画像的编辑源
 data.js                     与 data.json 同步的浏览器数据
 art.js                      浏览器图片与来源清单
-assets/characters/          图片、缩略图、manifest.json、权利说明
+assets/characters/          角色立绘、缩略图、manifest.json、权利说明
+assets/stands/              107 张独立替身配图（WebP）
 tests/                      无第三方依赖的 Node 测试
 scripts/sync-data.js         从 JSON 同步浏览器数据
 LICENSE                     原创代码的 MIT 文本

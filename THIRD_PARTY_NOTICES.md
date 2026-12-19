@@ -8,7 +8,7 @@
 
 MIT **不适用**于 JOJO 官方游戏／动画宣传图片、漫画配图、原作角色及形象、作品名称、商标、标识，或任何其他属于第三方的内容。即使它们出现在 MIT 代码文件引用的路径、数据中或同一个压缩包内，也不因此获得 MIT 许可。
 
-完整预览包包含 45 张角色配图和对应的 45 张缩略图：37 位角色的官方游戏／动画宣传图、8 位角色的原作漫画图。它们位于 `assets/characters/*.webp`。这些图片不是本项目原创，不以 MIT 重新授权。
+完整预览包包含 126 张角色配图、对应的 126 张缩略图（位于 `assets/characters/*.webp`）以及 107 张独立替身配图（位于 `assets/stands/*.webp`），来源包括官方游戏／动画宣传图及 JoJo Wiki 收录的动画／漫画图。这些图片不是本项目原创，不以 MIT 重新授权。
 
 现有素材记录明确注明：**“No redistribution license has been verified. Source attribution is not a grant of permission.”** 每个条目均标记 `rightsUnknown: true`。原有 Wiki 的使用声明也不会自动授权在其他网站复用。
 

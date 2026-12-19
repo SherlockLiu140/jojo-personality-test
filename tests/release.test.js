@@ -201,14 +201,32 @@ test('canon separates both Dios and the two Requiems, and maps all original majo
   for (const id of ['esidisi','suzi_q','reimi','keicho','angelo','fugo','trish','vanilla_ice']) assert.ok(by[id]?.stand);
 });
 
-test('GitHub release only uses existing portraits and accurately separates the two Dio forms', () => {
-  assert.equal(art.length,126);
-  assert.equal(art.filter(a=>!a.placeholder && a.image && a.thumbnail).length,45);
-  assert.equal(art.filter(a=>a.placeholder).length,81);
-  const by=Object.fromEntries(art.map(a=>[a.id,a]));
-  assert.ok(by.dio.placeholder);
-  assert.equal(by.dio3.image,'assets/characters/dio.webp');
-  assert.ok(art.every(a=>!a.standArt));
+test('all 126 portraits and 107 Stand artworks are packaged locally and accurately separate both Dios', () => {
+  assert.equal(art.length, 126);
+  assert.equal(art.filter(a => !a.placeholder && a.image && a.thumbnail).length, 126);
+  assert.equal(art.filter(a => a.placeholder).length, 0);
+  const by = Object.fromEntries(art.map(a => [a.id, a]));
+  assert.equal(by.dio.image, 'assets/characters/dio1.webp');
+  assert.equal(by.dio3.image, 'assets/characters/dio.webp');
+  assert.notEqual(by.dio.sha256, by.dio3.sha256);
+
+  const standOwners = data.characters.filter(c => c.stand && c.stand !== '无替身');
+  const nonStandOwners = data.characters.filter(c => !c.stand || c.stand === '无替身');
+  assert.equal(standOwners.length, 107);
+  for (const c of standOwners) {
+    const s = by[c.id].standArt;
+    assert.ok(s && s.image, `missing standArt for ${c.id}`);
+    assert.equal(s.rightsUnknown, true);
+    assert.match(s.sourcePage, /^https:\/\//);
+    assert.ok(!path.isAbsolute(s.image) && !s.image.split('/').includes('..'));
+    const bytes = fs.readFileSync(path.join(root, s.image));
+    assert.equal(bytes.subarray(0, 4).toString(), 'RIFF');
+    assert.equal(bytes.subarray(8, 12).toString(), 'WEBP');
+    assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'), s.sha256);
+  }
+  for (const c of nonStandOwners) {
+    assert.ok(!by[c.id].standArt, `unexpected standArt for non-Stand character ${c.id}`);
+  }
 });
 
 test('v1.1 and v1.2 completed answers survive; new canon and original owner render', () => {
